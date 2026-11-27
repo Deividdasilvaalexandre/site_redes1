@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+
+    <title>Introdução às Redes de Computadores</title>
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <a href="index.html" class="logo">REDES<span>.</span></a>
+
+        <button class="menu-btn" id="menu-btn" aria-label="Abrir menu">
+            ☰
+        </button>
+
+        <nav id="menu">
+            <a href="index.html" class="ativo">Introdução</a>
+            <a href="sistemas.html">Sistemas</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- APRESENTAÇÃO PRINCIPAL -->
+    <section class="hero">
+        <div class="hero-conteudo">
+            <span class="etiqueta">TECNOLOGIA E AUTOMAÇÃO</span>
+
+            <h1>
+                Arquitetura, Cabeamento e
+                <span>Protocolos de Redes</span>
+            </h1>
+
+            <p>
+                Conheça as tecnologias que permitem a comunicação entre
+                computadores, equipamentos e dispositivos utilizados
+                em redes locais e ambientes industriais.
+            </p>
+
+            <a href="#introducao" class="botao">
+                Conhecer o conteúdo
+                <span>↓</span>
+            </a>
+        </div>
+
+        <div class="hero-visual">
+            <div class="rede-icon">
+                <div class="no central">REDE</div>
+                <div class="no no1">PC</div>
+                <div class="no no2">CLP</div>
+                <div class="no no3">IHM</div>
+                <div class="no no4">I/O</div>
+
+                <div class="linha linha1"></div>
+                <div class="linha linha2"></div>
+                <div class="linha linha3"></div>
+                <div class="linha linha4"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INTRODUÇÃO -->
+    <section class="secao introducao" id="introducao">
+
+        <div class="titulo-secao">
+            <span>01 — INTRODUÇÃO</span>
+            <h2>O que são redes de computadores?</h2>
+        </div>
+
+        <div class="texto-introducao">
+            <p>
+                Uma rede de computadores é um conjunto de dispositivos
+                interligados que permite a troca de informações e o
+                compartilhamento de recursos. Essa comunicação acontece
+                por meio de conexões físicas ou sem fio, seguindo regras
+                estabelecidas por protocolos de comunicação.
+            </p>
+
+            <p>
+                As redes estão presentes em diversos ambientes, desde
+                residências e empresas até grandes instalações industriais.
+                Elas permitem conectar computadores, servidores,
+                equipamentos de automação, sensores, controladores
+                e sistemas de supervisão.
+            </p>
+
+            <p>
+                Para que essa comunicação aconteça corretamente, é
+                necessário compreender a infraestrutura utilizada,
+                os meios de transmissão, os tipos de cabeamento
+                e os protocolos responsáveis pela troca de dados.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- REDES LOCAIS E INDUSTRIAIS -->
+    <section class="secao tipos-redes">
+
+        <div class="titulo-secao">
+            <span>02 — TIPOS DE REDES</span>
+            <h2>Redes locais e industriais</h2>
+
+            <p>
+                Embora compartilhem o objetivo de transmitir informações,
+                as redes locais e industriais possuem aplicações e
+                necessidades diferentes.
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <article class="card">
+                <div class="card-numero">01</div>
+
+                <div class="card-icone">⌘</div>
+
+                <h3>Redes Locais</h3>
+
+                <p>
+                    Conhecidas como LAN (Local Area Network), são utilizadas
+                    para conectar dispositivos em áreas limitadas, como
+                    residências, escritórios, escolas e empresas.
+                </p>
+
+                <p>
+                    Permitem compartilhar arquivos, impressoras,
+                    servidores e acesso à internet.
+                </p>
+
+                <div class="card-tags">
+                    <span>Ethernet</span>
+                    <span>Wi-Fi</span>
+                </div>
+            </article>
+
+
+            <article class="card">
+                <div class="card-numero">02</div>
+
+                <div class="card-icone">⚙</div>
+
+                <h3>Redes Industriais</h3>
+
+                <p>
+                    São utilizadas em ambientes de automação para
+                    conectar sensores, atuadores, CLPs, IHMs e outros
+                    equipamentos responsáveis pelo controle dos processos.
+                </p>
+
+                <p>
+                    Precisam atender requisitos como confiabilidade,
+                    desempenho e comunicação adequada às necessidades
+                    da operação industrial.
+                </p>
+
+                <div class="card-tags">
+                    <span>PROFINET</span>
+                    <span>PROFIBUS</span>
+                    <span>Modbus</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- ELEMENTOS DAS REDES -->
+    <section class="secao elementos">
+
+        <div class="titulo-secao">
+            <span>03 — ESTRUTURA DAS REDES</span>
+            <h2>O que compõe uma rede?</h2>
+
+            <p>
+                O funcionamento de uma rede depende da integração
+                entre diferentes elementos físicos e lógicos.
+            </p>
+        </div>
+
+        <div class="elementos-grid">
+
+            <article class="elemento">
+                <span class="elemento-numero">01</span>
+                <h3>Meios de transmissão</h3>
+                <p>
+                    São os caminhos utilizados para transportar os dados,
+                    como cabos de cobre, fibra óptica e ondas de rádio.
+                </p>
+            </article>
+
+            <article class="elemento">
+                <span class="elemento-numero">02</span>
+                <h3>Cabeamento e conectores</h3>
+                <p>
+                    Formam a infraestrutura física das conexões,
+                    utilizando componentes como RJ45, M12 e conectores ópticos.
+                </p>
+            </article>
+
+            <article class="elemento">
+                <span class="elemento-numero">03</span>
+                <h3>Equipamentos de rede</h3>
+                <p>
+                    Dispositivos como switches, roteadores, pontos de acesso
+                    e controladores permitem interligar os equipamentos.
+                </p>
+            </article>
+
+            <article class="elemento">
+                <span class="elemento-numero">04</span>
+                <h3>Protocolos de comunicação</h3>
+                <p>
+                    Estabelecem as regras utilizadas pelos dispositivos
+                    para enviar, receber e interpretar informações.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+
+    <!-- PIRÂMIDE DA AUTOMAÇÃO -->
+    <section class="secao automacao">
+
+        <div class="titulo-secao">
+            <span>04 — AUTOMAÇÃO INDUSTRIAL</span>
+            <h2>Redes na pirâmide da automação</h2>
+
+            <p>
+                Nas indústrias, as redes conectam diferentes níveis
+                de operação, desde os dispositivos de campo até os
+                sistemas responsáveis pelo gerenciamento da produção.
+            </p>
+        </div>
+
+        <div class="piramide">
+
+            <div class="nivel nivel5">
+                <strong>Nível 5</strong>
+                <span>Gestão empresarial</span>
+            </div>
+
+            <div class="nivel nivel4">
+                <strong>Nível 4</strong>
+                <span>Gerenciamento da produção</span>
+            </div>
+
+            <div class="nivel nivel3">
+                <strong>Nível 3</strong>
+                <span>Supervisão e controle</span>
+            </div>
+
+            <div class="nivel nivel2">
+                <strong>Nível 2</strong>
+                <span>Controle de processos</span>
+            </div>
+
+            <div class="nivel nivel1">
+                <strong>Nível 1</strong>
+                <span>Dispositivos de campo</span>
+            </div>
+
+            <div class="nivel nivel0">
+                <strong>Nível 0</strong>
+                <span>Sensores e atuadores</span>
+            </div>
+
+        </div>
+
+        <p class="legenda-piramide">
+            Representação simplificada dos níveis da pirâmide
+            de automação industrial.
+        </p>
+
+    </section>
+
+
+    <!-- CHAMADA PARA OUTRA PÁGINA -->
+    <section class="chamada">
+
+        <span>05 — APROFUNDANDO O CONHECIMENTO</span>
+
+        <h2>Conheça mais sobre as redes</h2>
+
+        <p>
+            Explore as principais tecnologias de comunicação,
+            seus meios físicos, características de transmissão,
+            protocolos e aplicações na automação industrial.
+        </p>
+
+        <a href="sistemas.html" class="botao">
+            Mais sobre as redes
+            <span>→</span>
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    By Deivid &copy; &trade;
+</footer>
+
+</body>
+</html>

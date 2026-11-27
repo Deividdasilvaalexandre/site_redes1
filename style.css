@@ -1,0 +1,929 @@
+
+/* ===================================================
+   NOVO VISUAL — REDES DE COMPUTADORES
+   =================================================== */
+
+/* Cabeçalho */
+
+header {
+    background-color: #101b2d;
+    border-bottom: 1px solid #24344d;
+    padding: 18px 25px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #b9c7da;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover,
+nav a.ativo {
+    color: #38bdf8;
+}
+
+
+/* Apresentação principal */
+
+.hero {
+    min-height: 500px;
+    padding: 80px 8%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+
+    background:
+        radial-gradient(circle at 80% 50%, #12365a, transparent 40%),
+        linear-gradient(120deg, #0b1220, #101e33);
+}
+
+.hero-conteudo {
+    max-width: 650px;
+}
+
+.etiqueta,
+.titulo-secao > span,
+.chamada > span {
+    color: #38bdf8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    text-align: left;
+    color: #f1f5f9;
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #38bdf8;
+}
+
+.hero p {
+    color: #aabbd1;
+    max-width: 580px;
+    font-size: 17px;
+}
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 15px;
+    padding: 13px 23px;
+
+    background-color: #0284c7;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition: 0.3s;
+}
+
+.botao:hover {
+    background-color: #0ea5e9;
+    transform: translateY(-3px);
+}
+
+
+/* Ilustração da rede */
+
+.hero-visual {
+    width: 350px;
+    height: 350px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rede-icon {
+    width: 280px;
+    height: 280px;
+    position: relative;
+}
+
+.no {
+    width: 65px;
+    height: 65px;
+
+    position: absolute;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 2px solid #38bdf8;
+    border-radius: 12px;
+    background-color: #142b45;
+    color: #7dd3fc;
+    font-weight: bold;
+}
+
+.central {
+    width: 85px;
+    height: 85px;
+    top: 98px;
+    left: 98px;
+    border-radius: 50%;
+    background-color: #075985;
+}
+
+.no1 {
+    top: 0;
+    left: 108px;
+}
+
+.no2 {
+    bottom: 0;
+    left: 108px;
+}
+
+.no3 {
+    top: 108px;
+    left: 0;
+}
+
+.no4 {
+    top: 108px;
+    right: 0;
+}
+
+.linha {
+    position: absolute;
+    background-color: #38bdf8;
+    opacity: 0.65;
+}
+
+.linha1,
+.linha2 {
+    width: 2px;
+    height: 55px;
+    left: 140px;
+}
+
+.linha1 {
+    top: 65px;
+}
+
+.linha2 {
+    bottom: 65px;
+}
+
+.linha3,
+.linha4 {
+    height: 2px;
+    width: 55px;
+    top: 140px;
+}
+
+.linha3 {
+    left: 65px;
+}
+
+.linha4 {
+    right: 65px;
+}
+
+
+/* Seções */
+
+.secao {
+    max-width: 1150px;
+    margin: auto;
+    padding: 80px 25px;
+}
+
+.titulo-secao {
+    margin-bottom: 35px;
+}
+
+.titulo-secao h2 {
+    color: #f1f5f9;
+    margin-top: 12px;
+}
+
+.titulo-secao p {
+    color: #aabbd1;
+    max-width: 750px;
+}
+
+
+/* Introdução */
+
+.texto-introducao {
+    max-width: 950px;
+    padding-left: 25px;
+    border-left: 3px solid #0284c7;
+}
+
+.texto-introducao p {
+    color: #bdcadd;
+    text-align: left;
+}
+
+
+/* Cards das redes */
+
+.tipos-redes {
+    max-width: none;
+    padding-left: max(25px, calc((100% - 1100px) / 2));
+    padding-right: max(25px, calc((100% - 1100px) / 2));
+    background-color: #101b2d;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    position: relative;
+    padding: 30px;
+    background-color: #17263b;
+    border: 1px solid #2a3c55;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.card-numero {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: #405773;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.card-icone {
+    font-size: 38px;
+    color: #38bdf8;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #f1f5f9;
+}
+
+.card p {
+    color: #aabbd1;
+    text-align: left;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.card-tags span {
+    padding: 5px 12px;
+    border-radius: 4px;
+    background-color: #0c3b5d;
+    color: #7dd3fc;
+    font-size: 12px;
+}
+
+
+/* Elementos das redes */
+
+.elementos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.elemento {
+    padding: 25px;
+    background-color: #111e31;
+    border: 1px solid #263b56;
+    border-radius: 8px;
+}
+
+.elemento-numero {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.elemento h3 {
+    color: #f1f5f9;
+}
+
+.elemento p {
+    color: #aabbd1;
+    text-align: left;
+}
+
+
+/* Pirâmide da automação */
+
+.automacao {
+    max-width: none;
+    background-color: #101b2d;
+    text-align: center;
+}
+
+.automacao .titulo-secao {
+    max-width: 850px;
+    margin: 0 auto 40px;
+}
+
+.automacao .titulo-secao p {
+    margin: auto;
+}
+
+.piramide {
+    max-width: 650px;
+    margin: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.nivel {
+    padding: 14px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 14px;
+}
+
+.nivel strong {
+    min-width: 65px;
+}
+
+.nivel5 { width: 45%; background: #155e75; }
+.nivel4 { width: 55%; background: #0369a1; }
+.nivel3 { width: 65%; background: #075985; }
+.nivel2 { width: 75%; background: #1d4ed8; }
+.nivel1 { width: 85%; background: #1e40af; }
+.nivel0 { width: 95%; background: #312e81; }
+
+.legenda-piramide {
+    color: #8295ad;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+
+/* Chamada para a página Sistemas */
+
+.chamada {
+    padding: 80px 25px;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center, #123b60, transparent 65%),
+        #0b1220;
+}
+
+.chamada h2 {
+    color: #f1f5f9;
+    font-size: 35px;
+}
+
+.chamada p {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    color: #aabbd1;
+}
+
+
+/* ===================================================
+   RESPONSIVIDADE DA NOVA PÁGINA
+   =================================================== */
+
+@media (max-width: 800px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 25px;
+    }
+
+    .hero h1 {
+        text-align: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-visual {
+        width: 280px;
+        height: 280px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    header {
+        padding: 15px 20px;
+    }
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+
+    .menu-btn {
+        display: block;
+        margin: 0;
+        color: #38bdf8;
+    }
+
+    nav {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+
+        width: 100%;
+        margin: 15px auto 0;
+
+        background-color: #17263b;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    nav.menu-aberto {
+        display: flex;
+    }
+
+    nav a {
+        width: 100%;
+        padding: 12px;
+        text-align: center;
+        color: #e8eef8;
+        border-bottom: 1px solid #263b56;
+    }
+
+    nav a:last-child {
+        border-bottom: none;
+    }
+
+    nav a:hover {
+        background-color: #243b57;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .secao {
+        padding: 60px 20px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 26px;
+    }
+
+    .elementos-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nivel {
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .nivel strong {
+        min-width: 48px;
+    }
+
+    .chamada h2 {
+        font-size: 27px;
+    }
+}
+
+
+/* ==========================================
+   PÁGINA DE REDES E PROTOCOLOS
+========================================== */
+
+.pagina-sistemas {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 25px 15px;
+    text-align: left;
+}
+
+.sistemas-hero {
+    padding: 45px 30px;
+    margin-bottom: 35px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #102b50, #1e40af);
+    color: white;
+}
+
+.sistemas-hero h1 {
+    font-size: 2.3rem;
+    margin: 12px 0;
+    text-align: left;
+}
+
+.sistemas-hero p {
+    max-width: 750px;
+    line-height: 1.7;
+}
+
+.etiqueta {
+    color: #60a5fa;
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.guia-leitura,
+.indice-sistemas,
+.grupo-sistemas,
+.resumo-final {
+    margin: 35px 0;
+}
+
+.guia-leitura h2,
+.indice-sistemas h2,
+.titulo-grupo h2,
+.resumo-final h2 {
+    color: #1e3a8a;
+    margin-bottom: 12px;
+}
+
+.guia-leitura > p,
+.indice-sistemas > p,
+.titulo-grupo > p,
+.resumo-final > p {
+    line-height: 1.7;
+    color: #475569;
+}
+
+.conceitos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.conceito-card {
+    background: white;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.conceito-card h3 {
+    color: #1e40af;
+    margin-bottom: 8px;
+}
+
+.conceito-card p {
+    color: #475569;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.aviso-conceito {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 17px;
+    margin-top: 20px;
+    line-height: 1.6;
+    color: #1e3a8a;
+}
+
+.indice-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.indice-links a {
+    background: white;
+    color: #1e40af;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    padding: 9px 15px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.indice-links a:hover {
+    background: #1e40af;
+    color: white;
+}
+
+.grupo-sistemas {
+    padding-top: 25px;
+    border-top: 2px solid #dbe3ef;
+    scroll-margin-top: 20px;
+}
+
+.titulo-grupo {
+    margin-bottom: 25px;
+}
+
+.titulo-grupo h2 {
+    font-size: 1.8rem;
+    margin-top: 5px;
+}
+
+.titulo-grupo > p:last-child {
+    max-width: 850px;
+}
+
+/* ==========================================
+   CARROSSEL COMPARATIVO
+========================================== */
+
+.carrossel-comparativo {
+    background: #eaf0f8;
+    border: 1px solid #d5deeb;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 25px 0;
+    overflow: hidden;
+}
+
+.carrossel-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.carrossel-topo h3 {
+    color: #1e3a8a;
+    margin: 0;
+}
+
+.contador-carrossel {
+    color: #64748b;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.carrossel-faixa {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    padding-bottom: 12px;
+}
+
+.comparacao-card {
+    flex: 0 0 calc(50% - 8px);
+    min-width: 230px;
+    background: white;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    padding: 20px;
+    scroll-snap-align: start;
+}
+
+.comparacao-card > span {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.comparacao-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.comparacao-card p {
+    color: #475569;
+    line-height: 1.6;
+    min-height: 95px;
+}
+
+.comparacao-card small {
+    display: block;
+    color: #2563eb;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+
+.controles-carrossel {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.controles-carrossel button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: #1e40af;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.controles-carrossel button:hover {
+    background: #1e3a8a;
+}
+
+/* ==========================================
+   EXPLICAÇÕES DAS TECNOLOGIAS
+========================================== */
+
+.tecnologias-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.tecnologia {
+    background: white;
+    border: 1px solid #dbe3ef;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+.tecnologia > h3 {
+    color: #1e40af;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.resumo-tecnologia {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.tecnologia details {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 13px;
+}
+
+.tecnologia summary {
+    color: #1e3a8a;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.tecnologia summary:hover {
+    color: #2563eb;
+}
+
+.tecnologia details h4 {
+    color: #1e40af;
+    margin: 22px 0 8px;
+    text-align: left;
+}
+
+.tecnologia details p {
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.tecnologia details ul {
+    padding-left: 22px;
+    margin: 10px 0 15px;
+}
+
+.tecnologia details li {
+    color: #475569;
+    line-height: 1.7;
+    margin-bottom: 5px;
+}
+
+/* ==========================================
+   RESUMO FINAL
+========================================== */
+
+.resumo-final {
+    background: #eaf0f8;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.resumo-final-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.resumo-final-grid > div {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #dbe3ef;
+}
+
+.resumo-final-grid strong {
+    color: #1e40af;
+}
+
+.resumo-final-grid p {
+    color: #475569;
+    line-height: 1.5;
+    margin: 7px 0 0;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 700px) {
+    .pagina-sistemas {
+        padding: 15px 10px;
+    }
+
+    .sistemas-hero {
+        padding: 30px 20px;
+    }
+
+    .sistemas-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .conceitos-grid,
+    .resumo-final-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .comparacao-card {
+        flex-basis: 85%;
+    }
+
+    .tecnologia {
+        padding: 17px;
+    }
+}
