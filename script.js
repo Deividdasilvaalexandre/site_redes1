@@ -86,3 +86,101 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+
+    // =========================================================
+    // CONVERSOR BINÁRIO
+    // =========================================================
+
+    const tipoConversao = document.getElementById("tipo-conversao");
+    const numeroConversao = document.getElementById("numero-conversao");
+    const btnConverter = document.getElementById("btn-converter");
+    const resultadoBinario = document.getElementById("resultado-binario");
+    const erroConversao = document.getElementById("erro-conversao");
+
+    if (
+        tipoConversao &&
+        numeroConversao &&
+        btnConverter &&
+        resultadoBinario &&
+        erroConversao
+    ) {
+
+        // Atualiza o campo conforme a conversão escolhida
+        tipoConversao.addEventListener("change", () => {
+
+            numeroConversao.value = "";
+            resultadoBinario.textContent = "---";
+            erroConversao.textContent = "";
+
+            if (tipoConversao.value === "decimal-binario") {
+                numeroConversao.placeholder = "Ex.: 1234";
+                numeroConversao.inputMode = "numeric";
+            } else {
+                numeroConversao.placeholder = "Ex.: 10011010";
+                numeroConversao.inputMode = "numeric";
+            }
+
+        });
+
+        // Realiza a conversão
+        btnConverter.addEventListener("click", () => {
+
+            const numero = numeroConversao.value.trim();
+
+            resultadoBinario.textContent = "---";
+            erroConversao.textContent = "";
+
+            if (numero === "") {
+                erroConversao.textContent = "Digite um número para converter.";
+                return;
+            }
+
+            try {
+
+                if (tipoConversao.value === "decimal-binario") {
+
+                    // Aceita somente números decimais
+                    if (!/^\d+$/.test(numero)) {
+                        erroConversao.textContent =
+                            "Digite apenas números de 0 a 9.";
+                        return;
+                    }
+
+                    const resultado = BigInt(numero).toString(2);
+
+                    resultadoBinario.textContent = resultado;
+
+                } else {
+
+                    // Aceita somente 0 e 1
+                    if (!/^[01]+$/.test(numero)) {
+                        erroConversao.textContent =
+                            "Digite apenas números binários (0 e 1).";
+                        return;
+                    }
+
+                    const resultado = BigInt("0b" + numero).toString(10);
+
+                    resultadoBinario.textContent = resultado;
+
+                }
+
+            } catch (erro) {
+
+                erroConversao.textContent = "Não foi possível realizar a conversão.";
+
+            }
+
+        });
+
+        // Permite converter pressionando Enter
+        numeroConversao.addEventListener("keydown", (evento) => {
+
+            if (evento.key === "Enter") {
+                btnConverter.click();
+            }
+
+        });
+
+    }

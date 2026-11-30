@@ -1699,6 +1699,49 @@
         </div>
     </section>
 
+
+<!-- CONVERSOR BINÁRIO -->
+<section class="conversor-binario" id="conversor">
+
+    <h2>Conversor Binário</h2>
+
+    <p>Decimal para binário ou binário para decimal.</p>
+
+    <div class="conversor-conteudo">
+
+        <label for="tipo-conversao">Escolha a conversão:</label>
+
+        <select id="tipo-conversao">
+            <option value="decimal-binario">Decimal → Binário</option>
+            <option value="binario-decimal">Binário → Decimal</option>
+        </select>
+
+        <label for="numero-conversao">Digite o número:</label>
+
+        <input
+            type="text"
+            id="numero-conversao"
+            placeholder="Ex.: 1234"
+            autocomplete="off"
+            inputmode="numeric"
+        >
+
+        <button type="button" id="btn-converter">
+            Converter
+        </button>
+
+        <div class="resultado-conversao">
+            <span>RESULTADO</span>
+            <p id="resultado-binario">---</p>
+        </div>
+
+        <p id="erro-conversao"></p>
+
+    </div>
+
+</section>
+
+
 </main>
 
 <footer>

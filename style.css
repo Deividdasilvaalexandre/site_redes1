@@ -927,3 +927,125 @@ nav a.ativo {
         padding: 17px;
     }
 }
+
+
+/* =========================================
+   CONVERSOR BINÁRIO
+========================================= */
+
+.conversor-binario {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.conversor-binario h2 {
+    margin-bottom: 10px;
+    color: #1e40af;
+}
+
+.conversor-binario > p {
+    margin-bottom: 25px;
+    color: #64748b;
+}
+
+.conversor-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    text-align: left;
+}
+
+.conversor-conteudo label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.conversor-conteudo select,
+.conversor-conteudo input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 16px;
+    background: #f8fafc;
+    color: #1e293b;
+    box-sizing: border-box;
+}
+
+.conversor-conteudo select:focus,
+.conversor-conteudo input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+#btn-converter {
+    padding: 13px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#btn-converter:hover {
+    background: #1d4ed8;
+}
+
+.resultado-conversao {
+    margin-top: 10px;
+    padding: 20px;
+    border-radius: 8px;
+    background: #eff6ff;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.resultado-conversao span {
+    display: block;
+    margin-bottom: 10px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.resultado-conversao p {
+    margin: 0;
+    color: #1d4ed8;
+    font-size: 24px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+#erro-conversao {
+    margin: 0;
+    color: #dc2626;
+    font-size: 14px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .conversor-binario {
+        padding: 20px 12px;
+        margin: 35px auto;
+    }
+
+    .conversor-conteudo {
+        padding: 18px;
+    }
+
+    .resultado-conversao p {
+        font-size: 20px;
+    }
+}
