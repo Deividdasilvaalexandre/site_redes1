@@ -88,99 +88,164 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
-    // =========================================================
-    // CONVERSOR BINÁRIO
-    // =========================================================
+// =========================================================
+// CONVERSOR DECIMAL / BINÁRIO / IP
+// =========================================================
 
-    const tipoConversao = document.getElementById("tipo-conversao");
-    const numeroConversao = document.getElementById("numero-conversao");
-    const btnConverter = document.getElementById("btn-converter");
-    const resultadoBinario = document.getElementById("resultado-binario");
-    const erroConversao = document.getElementById("erro-conversao");
+const tipoConversao = document.getElementById("tipo-conversao");
+const numeroConversao = document.getElementById("numero-conversao");
+const btnConverter = document.getElementById("btn-converter");
+const resultadoBinario = document.getElementById("resultado-binario");
+const erroConversao = document.getElementById("erro-conversao");
 
-    if (
-        tipoConversao &&
-        numeroConversao &&
-        btnConverter &&
-        resultadoBinario &&
-        erroConversao
-    ) {
+if (
+    tipoConversao &&
+    numeroConversao &&
+    btnConverter &&
+    resultadoBinario &&
+    erroConversao
+) {
 
-        // Atualiza o campo conforme a conversão escolhida
-        tipoConversao.addEventListener("change", () => {
+    // Atualiza o campo conforme o tipo escolhido
+    tipoConversao.addEventListener("change", () => {
 
-            numeroConversao.value = "";
-            resultadoBinario.textContent = "---";
-            erroConversao.textContent = "";
+        numeroConversao.value = "";
+        resultadoBinario.textContent = "---";
+        erroConversao.textContent = "";
 
-            if (tipoConversao.value === "decimal-binario") {
-                numeroConversao.placeholder = "Ex.: 1234";
-                numeroConversao.inputMode = "numeric";
-            } else {
-                numeroConversao.placeholder = "Ex.: 10011010";
-                numeroConversao.inputMode = "numeric";
-            }
+        if (tipoConversao.value === "decimal-binario") {
+            numeroConversao.placeholder = "Ex.: 1234 ou 192.168.1.10";
+        } else {
+            numeroConversao.placeholder = "Ex.: 1010 ou 11000000.10101000.00000001.00001010";
+        }
 
-        });
+    });
 
-        // Realiza a conversão
-        btnConverter.addEventListener("click", () => {
+    // Converter
+    btnConverter.addEventListener("click", () => {
 
-            const numero = numeroConversao.value.trim();
+        const numero = numeroConversao.value.trim();
 
-            resultadoBinario.textContent = "---";
-            erroConversao.textContent = "";
+        resultadoBinario.textContent = "---";
+        erroConversao.textContent = "";
 
-            if (numero === "") {
-                erroConversao.textContent = "Digite um número para converter.";
-                return;
-            }
+        if (numero === "") {
+            erroConversao.textContent = "Digite um número para converter.";
+            return;
+        }
 
-            try {
+        // =====================================================
+        // DECIMAL PARA BINÁRIO
+        // =====================================================
 
-                if (tipoConversao.value === "decimal-binario") {
+        if (tipoConversao.value === "decimal-binario") {
 
-                    // Aceita somente números decimais
-                    if (!/^\d+$/.test(numero)) {
+            // Verifica se é um endereço IP
+            if (numero.includes(".")) {
+
+                const partes = numero.split(".");
+
+                // IP precisa ter exatamente 4 octetos
+                if (partes.length !== 4) {
+                    erroConversao.textContent =
+                        "Um endereço IP precisa ter 4 números separados por pontos.";
+                    return;
+                }
+
+                // Valida cada octeto
+                for (const parte of partes) {
+
+                    if (!/^\d+$/.test(parte) || Number(parte) > 255) {
                         erroConversao.textContent =
-                            "Digite apenas números de 0 a 9.";
+                            "Cada parte do IP deve ser um número entre 0 e 255.";
                         return;
                     }
-
-                    const resultado = BigInt(numero).toString(2);
-
-                    resultadoBinario.textContent = resultado;
-
-                } else {
-
-                    // Aceita somente 0 e 1
-                    if (!/^[01]+$/.test(numero)) {
-                        erroConversao.textContent =
-                            "Digite apenas números binários (0 e 1).";
-                        return;
-                    }
-
-                    const resultado = BigInt("0b" + numero).toString(10);
-
-                    resultadoBinario.textContent = resultado;
 
                 }
 
-            } catch (erro) {
+                // Converte cada octeto em 8 bits
+                const resultado = partes
+                    .map(parte => Number(parte).toString(2).padStart(8, "0"))
+                    .join(".");
 
-                erroConversao.textContent = "Não foi possível realizar a conversão.";
+                resultadoBinario.textContent = resultado;
+
+            } else {
+
+                // Conversão de número decimal normal
+                if (!/^\d+$/.test(numero)) {
+                    erroConversao.textContent =
+                        "Digite um número decimal válido.";
+                    return;
+                }
+
+                resultadoBinario.textContent =
+                    BigInt(numero).toString(2);
 
             }
 
-        });
+        }
 
-        // Permite converter pressionando Enter
-        numeroConversao.addEventListener("keydown", (evento) => {
+        // =====================================================
+        // BINÁRIO PARA DECIMAL
+        // =====================================================
 
-            if (evento.key === "Enter") {
-                btnConverter.click();
+        else {
+
+            // Verifica se é um IP binário
+            if (numero.includes(".")) {
+
+                const partes = numero.split(".");
+
+                if (partes.length !== 4) {
+                    erroConversao.textContent =
+                        "O IP binário precisa ter 4 partes.";
+                    return;
+                }
+
+                // Cada octeto deve conter de 1 a 8 bits
+                for (const parte of partes) {
+
+                    if (!/^[01]{1,8}$/.test(parte)) {
+                        erroConversao.textContent =
+                            "Cada parte do IP binário deve ter de 1 a 8 bits.";
+                        return;
+                    }
+
+                }
+
+                // Converte cada octeto para decimal
+                const resultado = partes
+                    .map(parte => parseInt(parte, 2).toString(10))
+                    .join(".");
+
+                resultadoBinario.textContent = resultado;
+
+            } else {
+
+                // Conversão de binário normal
+                if (!/^[01]+$/.test(numero)) {
+                    erroConversao.textContent =
+                        "Digite apenas 0 e 1.";
+                    return;
+                }
+
+                resultadoBinario.textContent =
+                    BigInt("0b" + numero).toString(10);
+
             }
 
-        });
+        }
 
-    }
+    });
+
+    // Permite converter usando Enter
+    numeroConversao.addEventListener("keydown", (evento) => {
+
+        if (evento.key === "Enter") {
+            btnConverter.click();
+        }
+
+    });
+
+}
