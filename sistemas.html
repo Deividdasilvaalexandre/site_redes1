@@ -1711,20 +1711,26 @@
 
         <label for="tipo-conversao">Escolha a conversão:</label>
 
-        <select id="tipo-conversao">
-            <option value="decimal-binario">Decimal → Binário</option>
-            <option value="binario-decimal">Binário → Decimal</option>
-        </select>
+<select id="tipo-conversao">
+    <option value="decimal-binario">Decimal → Binário</option>
+    <option value="binario-decimal">Binário → Decimal</option>
+    <option value="decimal-hexadecimal">Decimal → Hexadecimal</option>
+    <option value="hexadecimal-decimal">Hexadecimal → Decimal</option>
+    <option value="binario-hexadecimal">Binário → Hexadecimal</option>
+    <option value="hexadecimal-binario">Hexadecimal → Binário</option>
+</select>
 
         <label for="numero-conversao">Digite o número:</label>
 
-        <input
+
+<input
     type="text"
     id="numero-conversao"
     placeholder="Ex.: 1234"
     autocomplete="off"
-    inputmode="decimal"
+    inputmode="text"
 >
+
 
         <button type="button" id="btn-converter">
             Converter
