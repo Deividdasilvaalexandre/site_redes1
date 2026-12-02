@@ -1177,61 +1177,439 @@
 
         <div class="tecnologias-lista">
 
-            <article class="tecnologia">
+            <article class="tecnologia tecnologia-modbus">
                 <h3>Modbus RTU</h3>
                 <p class="resumo-tecnologia">
-                    Protocolo serial utilizado para troca de dados
-                    entre dispositivos industriais.
+                    Protocolo serial utilizado para troca de dados entre
+                    dispositivos industriais, normalmente por meio de RS-485.
                 </p>
 
                 <details>
                     <summary>Entender como o Modbus RTU funciona</summary>
 
-                    <h4>O que é e para que serve?</h4>
+                    <div class="modbus-introducao">
+                        <p>
+                            Modbus RTU é uma modalidade da família Modbus que
+                            organiza a comunicação industrial em mensagens
+                            binárias. É comum em medidores de energia,
+                            inversores de frequência, controladores de
+                            temperatura, CLPs e instrumentos de campo.
+                        </p>
+                        <p>
+                            Na configuração serial tradicional, um mestre
+                            inicia as solicitações e os dispositivos escravos
+                            respondem quando são chamados. O protocolo define
+                            como endereçar os equipamentos, identificar a
+                            operação, organizar os dados e verificar erros.
+                        </p>
+                    </div>
+
+                    <h4>1. Estrutura física e cabeamento</h4>
+                    <h5>Meio de transmissão</h5>
                     <p>
-                        Modbus RTU é uma modalidade da família Modbus
-                        que utiliza comunicação serial. É bastante
-                        utilizado em medidores, inversores, controladores
-                        e outros equipamentos industriais.
+                        A instalação mais comum utiliza um par de fios
+                        trançados, preferencialmente blindado (STP), adequado
+                        à comunicação diferencial RS-485. É comum utilizar
+                        cabo com impedância característica próxima de 120 Ω,
+                        compatível com a terminação da linha. A bitola, a
+                        capacitância e a qualidade do cabo também influenciam
+                        a distância e a velocidade que a rede consegue manter.
                     </p>
 
-                    <h4>Como funciona a comunicação?</h4>
+                    <h5>Topologia da rede</h5>
                     <p>
-                        Na configuração tradicional, um mestre envia
-                        uma solicitação para um dispositivo identificado
-                        por endereço. O dispositivo responde com os
-                        dados solicitados.
+                        Em RS-485 de dois fios, a recomendação é utilizar uma
+                        linha principal em cadeia (daisy chain), conectando os
+                        equipamentos ao longo do mesmo par. Derivações (stubs)
+                        devem ser curtas, pois ramificações longas podem causar
+                        reflexões e prejudicar a comunicação. Evite montar uma
+                        estrela passiva com vários cabos longos saindo de um
+                        único ponto.
+                    </p>
+                    <div class="modbus-diagrama" role="img" aria-label="Exemplo de topologia em linha RS-485">
+                        <div class="modbus-no">Mestre</div>
+                        <span class="modbus-linha"></span>
+                        <div class="modbus-no">Escravo 1</div>
+                        <span class="modbus-linha"></span>
+                        <div class="modbus-no">Escravo 2</div>
+                        <span class="modbus-linha"></span>
+                        <div class="modbus-no">Escravo 3</div>
+                    </div>
+                    <p class="modbus-legenda">
+                        Representação simplificada: os dispositivos compartilham
+                        a mesma linha de comunicação; a terminação fica nas duas
+                        extremidades físicas do barramento.
                     </p>
 
+                    <h5>Conectores e ligações</h5>
                     <p>
-                        As informações são organizadas em quadros
-                        binários. O RTU utiliza CRC para verificar
-                        a integridade das mensagens.
+                        Em painéis industriais são comuns bornes de parafuso
+                        ou mola. Alguns equipamentos utilizam conectores DB9,
+                        RJ45 ou conectores circulares. Não existe um único
+                        pinout universal para todos esses conectores em Modbus
+                        RTU: consulte o manual do fabricante para identificar
+                        os terminais D+/D−, A/B e referência de sinal.
+                    </p>
+                    <div class="modbus-aviso">
+                        <strong>Atenção à identificação A/B:</strong>
+                        fabricantes diferentes podem utilizar convenções de
+                        nomenclatura distintas. Não conecte os fios apenas
+                        pelo nome A ou B; confira a polaridade indicada no
+                        manual do equipamento e mantenha a mesma convenção
+                        em toda a instalação.
+                    </div>
+
+                    <h5>RS-485 e RS-232: diferenças físicas</h5>
+                    <div class="modbus-tabela-wrap">
+                        <table class="modbus-tabela">
+                            <thead><tr><th>Característica</th><th>RS-485</th><th>RS-232</th></tr></thead>
+                            <tbody>
+                                <tr><td>Conexão típica</td><td>Multiponto, vários dispositivos no mesmo barramento</td><td>Ponto a ponto</td></tr>
+                                <tr><td>Sinal</td><td>Diferencial, por par de fios</td><td>Referenciado a um terra comum</td></tr>
+                                <tr><td>Duplex</td><td>Dois fios: normalmente half-duplex</td><td>Geralmente full-duplex com TX e RX separados</td></tr>
+                                <tr><td>Aplicação</td><td>Redes seriais industriais com vários nós</td><td>Ligação serial direta entre dois equipamentos</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        RS-485 e RS-232 definem características elétricas da
+                        interface serial, não o conteúdo das mensagens Modbus.
+                        O Modbus RTU pode ser transportado por uma ou outra
+                        interface, desde que os equipamentos sejam compatíveis.
                     </p>
 
-                    <h4>Características técnicas</h4>
+                    <h4>2. Interface elétrica e transmissão</h4>
+                    <h5>Sinal diferencial RS-485</h5>
+                    <p>
+                        No RS-485, o receptor interpreta a diferença de tensão
+                        entre os dois condutores do par. Como o sinal útil é
+                        diferencial, interferências semelhantes induzidas nos
+                        dois fios tendem a ser rejeitadas pelo receptor. Isso
+                        favorece a utilização em ambientes industriais com
+                        motores, contatores e inversores, mas não elimina a
+                        necessidade de instalação correta.
+                    </p>
                     <ul>
-                        <li>Utiliza comunicação serial.</li>
-                        <li>É comum utilizar RS-485.</li>
-                        <li>Também pode ser utilizado com RS-232.</li>
-                        <li>Utiliza endereçamento de dispositivos.</li>
-                        <li>Utiliza códigos de função para leitura e escrita.</li>
-                        <li>Utiliza verificação de erro CRC.</li>
+                        <li>Em uma rede de dois fios, a comunicação é normalmente half-duplex: transmitir e receber ocorre em momentos diferentes.</li>
+                        <li>O par de dados não deve ser utilizado como alimentação dos dispositivos.</li>
+                        <li>Quando necessário, a alimentação dos instrumentos deve possuir condutores próprios.</li>
+                        <li>A referência de sinal e a blindagem devem ser tratadas conforme o projeto e as recomendações dos fabricantes.</li>
                     </ul>
 
-                    <h4>Onde é utilizado?</h4>
+                    <h5>Resistores de terminação e polarização</h5>
                     <p>
-                        Medidores de energia, inversores de frequência,
-                        controladores de temperatura, CLPs e instrumentos.
+                        Em uma linha RS-485, resistores de terminação próximos
+                        à impedância característica do cabo (frequentemente
+                        120 Ω) são instalados nas duas extremidades físicas do
+                        barramento. Eles reduzem reflexões do sinal. Não se
+                        deve instalar terminação em todos os dispositivos.
                     </p>
+                    <p>
+                        Resistores de polarização (bias ou fail-safe) mantêm a
+                        linha em um estado definido quando nenhum transmissor
+                        está ativo. Alguns equipamentos já possuem essa rede
+                        internamente. Verifique o manual para evitar múltiplas
+                        polarizações excessivas, que podem carregar o barramento.
+                    </p>
+
+                    <h5>Blindagem, aterramento e interferências</h5>
+                    <ul>
+                        <li>Utilize cabo apropriado e mantenha o par trançado ao longo do percurso.</li>
+                        <li>Separe o cabo de comunicação dos cabos de potência sempre que possível.</li>
+                        <li>Planeje a conexão da blindagem e o aterramento para evitar correntes indesejadas e laços de terra.</li>
+                        <li>Em instalações com diferenças de potencial entre áreas, avalie interfaces com isolação galvânica.</li>
+                        <li>Não confunda blindagem com condutor de referência de sinal: eles têm funções diferentes.</li>
+                    </ul>
+
+                    <h4>3. Enlace, endereçamento e acesso ao meio</h4>
+                    <h5>Modelo mestre-escravo</h5>
+                    <p>
+                        No modelo serial tradicional, o mestre controla o início
+                        das transações. Ele envia uma solicitação para um
+                        endereço específico e o escravo correspondente responde.
+                        Os outros escravos permanecem em silêncio, evitando que
+                        vários equipamentos respondam ao mesmo tempo.
+                    </p>
+                    <p>
+                        O endereço 0 é reservado para broadcast: o mestre pode
+                        enviar uma mensagem a todos os escravos, mas não recebe
+                        resposta individual. Os endereços individuais válidos
+                        dos escravos vão de 1 a 247. O número de equipamentos
+                        que pode ser ligado fisicamente ao barramento também
+                        depende da capacidade elétrica dos transceptores,
+                        repetidores e projeto da rede; não é determinado apenas
+                        pela faixa de endereços.
+                    </p>
+
+                    <h5>Silêncio entre quadros</h5>
+                    <p>
+                        O Modbus RTU não utiliza caracteres especiais de início
+                        e fim do quadro. A separação é identificada pelo tempo
+                        de silêncio na linha. Em taxas de até 19.200 bit/s,
+                        utiliza-se como referência um intervalo mínimo de
+                        3,5 tempos de caractere entre quadros e um intervalo
+                        máximo de 1,5 tempos de caractere entre bytes de um
+                        mesmo quadro. Para taxas superiores, o guia serial
+                        recomenda temporizações fixas de 1,75 ms e 750 µs,
+                        respectivamente.
+                    </p>
+
+                    <h5>Estrutura de uma mensagem RTU</h5>
+                    <p>
+                        A mensagem completa é chamada ADU (Application Data
+                        Unit) e contém o endereço, a unidade de dados do
+                        protocolo (PDU) e o CRC. A PDU contém o código de
+                        função e os dados da operação.
+                    </p>
+                    <div class="modbus-quadro">
+                        <div><strong>Endereço</strong><span>1 byte</span></div>
+                        <div><strong>Função</strong><span>1 byte</span></div>
+                        <div class="modbus-quadro-dados"><strong>Dados</strong><span>Quantidade variável</span></div>
+                        <div><strong>CRC</strong><span>2 bytes</span></div>
+                    </div>
+                    <ul>
+                        <li><strong>Endereço:</strong> identifica o escravo de destino.</li>
+                        <li><strong>Função:</strong> informa qual operação será executada.</li>
+                        <li><strong>Dados:</strong> podem conter endereço inicial, quantidade, valores ou informações de resposta.</li>
+                        <li><strong>CRC:</strong> verifica se o quadro foi recebido sem corrupção detectável.</li>
+                    </ul>
+
+                    <h5>CRC-16 do Modbus</h5>
+                    <p>
+                        O CRC-16 é calculado sobre todos os bytes do quadro,
+                        começando pelo endereço e terminando no último byte
+                        de dados. O campo CRC é transmitido com o byte menos
+                        significativo primeiro (low byte e depois high byte).
+                        O CRC detecta diversos erros de transmissão, mas não
+                        corrige os dados nem garante que toda alteração seja
+                        detectada.
+                    </p>
+
+                    <h4>4. Camada de aplicação: dados e registradores</h4>
+                    <p>
+                        O Modbus organiza os dados em quatro áreas lógicas.
+                        Cada área tem uma função e um tipo de acesso.
+                    </p>
+                    <div class="modbus-tabela-wrap">
+                        <table class="modbus-tabela">
+                            <thead><tr><th>Área</th><th>Tipo</th><th>Acesso usual</th><th>Função de leitura</th></tr></thead>
+                            <tbody>
+                                <tr><td>Coils</td><td>Bits de saída</td><td>Leitura e escrita</td><td>01 (0x01)</td></tr>
+                                <tr><td>Discrete Inputs</td><td>Bits de entrada</td><td>Somente leitura</td><td>02 (0x02)</td></tr>
+                                <tr><td>Input Registers</td><td>Registradores de entrada de 16 bits</td><td>Somente leitura</td><td>04 (0x04)</td></tr>
+                                <tr><td>Holding Registers</td><td>Registradores de 16 bits</td><td>Leitura e escrita</td><td>03 (0x03)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        Um registrador Modbus tem 16 bits. Valores maiores,
+                        como inteiros de 32 bits ou números em ponto flutuante
+                        IEEE 754, ocupam normalmente dois registradores
+                        consecutivos. A ordem dos bytes e das palavras (word
+                        order) pode variar conforme o fabricante, por isso é
+                        necessário consultar o mapa de registradores do aparelho.
+                    </p>
+                    <div class="modbus-aviso">
+                        <strong>Importante:</strong> referências como 40001,
+                        30001 ou 00001 aparecem em documentações para indicar
+                        áreas e endereços. Na mensagem Modbus, o endereço
+                        enviado é normalmente um deslocamento de base zero.
+                        Por isso, a referência apresentada no manual pode não
+                        ser igual ao número transmitido no quadro.
+                    </div>
+
+                    <h5>Principais códigos de função</h5>
+                    <div class="modbus-tabela-wrap">
+                        <table class="modbus-tabela">
+                            <thead><tr><th>Código</th><th>Nome</th><th>Operação</th></tr></thead>
+                            <tbody>
+                                <tr><td>0x01</td><td>Read Coils</td><td>Ler saídas digitais (bits)</td></tr>
+                                <tr><td>0x02</td><td>Read Discrete Inputs</td><td>Ler entradas digitais (bits)</td></tr>
+                                <tr><td>0x03</td><td>Read Holding Registers</td><td>Ler registradores de retenção</td></tr>
+                                <tr><td>0x04</td><td>Read Input Registers</td><td>Ler registradores de entrada</td></tr>
+                                <tr><td>0x05</td><td>Write Single Coil</td><td>Escrever uma única coil</td></tr>
+                                <tr><td>0x06</td><td>Write Single Register</td><td>Escrever um registrador</td></tr>
+                                <tr><td>0x0F</td><td>Write Multiple Coils</td><td>Escrever várias coils</td></tr>
+                                <tr><td>0x10</td><td>Write Multiple Registers</td><td>Escrever vários registradores</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h5>Respostas de exceção</h5>
+                    <p>
+                        Quando o escravo não consegue executar uma solicitação,
+                        pode responder com uma mensagem de exceção. O código
+                        de função da resposta é o código solicitado acrescido
+                        de 0x80. Os códigos mais conhecidos são:
+                    </p>
+                    <ul>
+                        <li><strong>01 — Illegal Function:</strong> função não suportada pelo dispositivo.</li>
+                        <li><strong>02 — Illegal Data Address:</strong> endereço de dado inválido.</li>
+                        <li><strong>03 — Illegal Data Value:</strong> valor ou quantidade inválida.</li>
+                        <li><strong>04 — Server Device Failure:</strong> falha interna ao tentar executar a operação.</li>
+                    </ul>
+
+                    <h4>5. Configuração, operação e desempenho</h4>
+                    <h5>Parâmetros seriais</h5>
+                    <p>
+                        Mestre e escravos precisam utilizar os mesmos parâmetros
+                        seriais. Os mais importantes são velocidade (baud rate),
+                        quantidade de bits de dados, paridade e bits de parada.
+                        Uma configuração bastante encontrada é 8E1: 8 bits de
+                        dados, paridade par (Even) e 1 bit de parada. Também
+                        existem configurações sem paridade, normalmente com
+                        dois bits de parada, conforme a especificação e o
+                        equipamento.
+                    </p>
+                    <ul>
+                        <li>Velocidades comuns incluem 9.600, 19.200, 38.400, 57.600 e 115.200 bit/s.</li>
+                        <li>O equipamento precisa estar configurado com os mesmos parâmetros do mestre.</li>
+                        <li>Uma velocidade maior reduz o tempo de transmissão, mas pode exigir cabo e instalação melhores e reduzir a distância prática.</li>
+                    </ul>
+
+                    <h5>Distância, varredura e tempo de resposta</h5>
+                    <p>
+                        Em RS-485, é comum encontrar referências de até cerca
+                        de 1.200 metros em condições adequadas, especialmente
+                        com velocidades mais baixas, cabo apropriado e
+                        terminação correta. Esse valor não é garantia para
+                        qualquer instalação: velocidade, qualidade do cabo,
+                        derivações, ruído e transceptores alteram o resultado.
+                    </p>
+                    <p>
+                        O mestre costuma realizar polling (varredura): consulta
+                        um escravo, aguarda a resposta e passa ao próximo. O
+                        tempo total do ciclo depende da quantidade de
+                        dispositivos, velocidade serial, tamanho das mensagens,
+                        tempo de resposta, timeouts e tentativas adicionais.
+                        Se um dispositivo não responder, o mestre pode aguardar
+                        o timeout e repetir a consulta, aumentando o ciclo.
+                    </p>
+                    <p>
+                        Por esse motivo, Modbus RTU é muito útil para leituras
+                        e comandos simples, mas não é normalmente a primeira
+                        escolha para sincronismo de movimento ou controle
+                        extremamente rápido que exige ciclos rígidos.
+                    </p>
+
+                    <h5>Posição na pirâmide da automação</h5>
+                    <p>
+                        O Modbus RTU aparece frequentemente na comunicação
+                        entre instrumentos e equipamentos de campo e o CLP.
+                        Assim, atende principalmente dispositivos dos níveis
+                        de campo e controle (níveis 0 e 1, conforme a forma
+                        de representar a pirâmide). O CLP pode disponibilizar
+                        os dados para sistemas supervisórios e camadas
+                        superiores por outras redes ou protocolos.
+                    </p>
+
+                    <h5>Segurança</h5>
+                    <p>
+                        O Modbus RTU tradicional não oferece autenticação de
+                        usuário nem criptografia nativa. Em uma rede sem
+                        proteção, um equipamento conectado pode tentar ler
+                        dados ou enviar comandos. Por isso, restrinja o acesso
+                        físico, separe redes de automação das redes corporativas,
+                        controle o acesso a conversores e gateways e utilize
+                        medidas de segurança compatíveis com a instalação.
+                    </p>
+
+                    <h4>6. Modbus ASCII: comparação com RTU</h4>
+                    <p>
+                        Modbus ASCII é outra modalidade serial da família
+                        Modbus. Em vez de transmitir cada byte diretamente em
+                        formato binário como o RTU, representa cada byte por
+                        dois caracteres hexadecimais ASCII. O quadro começa
+                        com o caractere dois-pontos (:) e termina com CR/LF
+                        (retorno de carro e avanço de linha). A verificação
+                        utiliza LRC, em vez de CRC-16.
+                    </p>
+                    <div class="modbus-tabela-wrap">
+                        <table class="modbus-tabela">
+                            <thead><tr><th>Característica</th><th>Modbus RTU</th><th>Modbus ASCII</th></tr></thead>
+                            <tbody>
+                                <tr><td>Representação</td><td>Bytes binários</td><td>Caracteres hexadecimais ASCII</td></tr>
+                                <tr><td>Início do quadro</td><td>Detectado pelo silêncio</td><td>Caractere ':'</td></tr>
+                                <tr><td>Fim do quadro</td><td>Silêncio entre quadros</td><td>CR/LF</td></tr>
+                                <tr><td>Verificação de erro</td><td>CRC-16</td><td>LRC</td></tr>
+                                <tr><td>Eficiência</td><td>Mais compacto e geralmente mais eficiente</td><td>Mais caracteres para transportar os mesmos dados</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        O formato ASCII permite intervalos maiores entre
+                        caracteres, historicamente útil em enlaces seriais
+                        mais lentos ou equipamentos que não conseguem manter
+                        um fluxo contínuo. Em contrapartida, transmite mais
+                        caracteres que o RTU para representar a mesma
+                        informação, tornando-se menos eficiente.
+                    </p>
+
+                    <h4>7. Exemplo prático: leitura de registradores (função 0x03)</h4>
+                    <p>
+                        Imagine que o mestre deseja ler três registradores
+                        Holding a partir do endereço lógico 0x006B do escravo
+                        de endereço 0x11. A solicitação RTU abaixo contém o
+                        endereço do escravo, a função 03, o endereço inicial,
+                        a quantidade de registradores e o CRC.
+                    </p>
+                    <div class="modbus-exemplo">
+                        <p><strong>Solicitação enviada pelo mestre</strong></p>
+                        <code>11 03 00 6B 00 03 76 87</code>
+                        <ul>
+                            <li><strong>11:</strong> endereço do escravo (17 decimal).</li>
+                            <li><strong>03:</strong> ler Holding Registers.</li>
+                            <li><strong>00 6B:</strong> endereço inicial 0x006B.</li>
+                            <li><strong>00 03:</strong> quantidade de três registradores.</li>
+                            <li><strong>76 87:</strong> CRC transmitido com byte baixo primeiro.</li>
+                        </ul>
+                    </div>
+                    <p>
+                        Suponha que o dispositivo responda com os valores
+                        0x022B, 0x0000 e 0x0064. A resposta terá um byte
+                        indicando o tamanho dos dados (seis bytes, pois são
+                        três registradores de 16 bits), seguido dos valores
+                        e do CRC:
+                    </p>
+                    <div class="modbus-exemplo">
+                        <p><strong>Resposta enviada pelo escravo</strong></p>
+                        <code>11 03 06 02 2B 00 00 00 64 C8 BA</code>
+                        <ul>
+                            <li><strong>11:</strong> endereço do escravo.</li>
+                            <li><strong>03:</strong> confirmação da função de leitura.</li>
+                            <li><strong>06:</strong> quantidade de bytes de dados.</li>
+                            <li><strong>02 2B:</strong> primeiro registrador (0x022B).</li>
+                            <li><strong>00 00:</strong> segundo registrador (0x0000).</li>
+                            <li><strong>00 64:</strong> terceiro registrador (0x0064).</li>
+                            <li><strong>C8 BA:</strong> CRC da resposta, byte baixo primeiro.</li>
+                        </ul>
+                    </div>
+                    <p>
+                        A análise de um quadro deve sempre seguir a ordem:
+                        endereço, função, campos de dados e verificação CRC.
+                        Depois de validar o CRC, o programa interpreta os
+                        registradores de acordo com o mapa de memória do
+                        equipamento. O significado físico dos valores
+                        (temperatura, tensão, corrente etc.) depende desse mapa.
+                    </p>
+
+                    <h4>8. Resumo: quando utilizar Modbus RTU?</h4>
+                    <ul>
+                        <li>Quando é necessário integrar instrumentos e equipamentos seriais de diferentes fabricantes.</li>
+                        <li>Quando uma comunicação simples, econômica e de baixa ou média velocidade atende à aplicação.</li>
+                        <li>Quando a instalação pode utilizar RS-485 para compartilhar um barramento entre vários dispositivos.</li>
+                        <li>Quando os dados não exigem sincronismo extremamente rápido ou recursos nativos de segurança avançada.</li>
+                    </ul>
 
                     <h4>O que o diferencia do Modbus TCP?</h4>
                     <p>
-                        O RTU utiliza comunicação serial, enquanto
-                        o TCP utiliza a infraestrutura Ethernet e
-                        a pilha TCP/IP. A lógica de leitura e escrita
-                        dos dados é semelhante, mas o transporte e
-                        a organização da mensagem são diferentes.
+                        O RTU utiliza comunicação serial, normalmente sobre
+                        RS-485, com quadros binários delimitados por silêncio
+                        e verificação CRC. O Modbus TCP utiliza Ethernet e
+                        TCP/IP, organiza a mensagem com o cabeçalho MBAP e
+                        não utiliza o CRC serial do RTU. A lógica de leitura
+                        e escrita dos dados é semelhante, mas o transporte
+                        e a estrutura da mensagem são diferentes.
                     </p>
                 </details>
             </article>
@@ -1698,55 +2076,6 @@
             </div>
         </div>
     </section>
-
-
-<!-- CONVERSOR BINÁRIO -->
-<section class="conversor-binario" id="conversor">
-
-    <h2>Conversor Binário</h2>
-
-    <p>Decimal para binário ou binário para decimal.</p>
-
-    <div class="conversor-conteudo">
-
-        <label for="tipo-conversao">Escolha a conversão:</label>
-
-<select id="tipo-conversao">
-    <option value="decimal-binario">Decimal → Binário</option>
-    <option value="binario-decimal">Binário → Decimal</option>
-    <option value="decimal-hexadecimal">Decimal → Hexadecimal</option>
-    <option value="hexadecimal-decimal">Hexadecimal → Decimal</option>
-    <option value="binario-hexadecimal">Binário → Hexadecimal</option>
-    <option value="hexadecimal-binario">Hexadecimal → Binário</option>
-</select>
-
-        <label for="numero-conversao">Digite o número:</label>
-
-
-<input
-    type="text"
-    id="numero-conversao"
-    placeholder="Ex.: 1234"
-    autocomplete="off"
-    inputmode="text"
->
-
-
-        <button type="button" id="btn-converter">
-            Converter
-        </button>
-
-        <div class="resultado-conversao">
-            <span>RESULTADO</span>
-            <p id="resultado-binario">---</p>
-        </div>
-
-        <p id="erro-conversao"></p>
-
-    </div>
-
-</section>
-
 
 </main>
 

@@ -928,124 +928,191 @@ nav a.ativo {
     }
 }
 
+/* ==========================================
+   CONTEÚDO TÉCNICO — MODBUS RTU
+========================================== */
 
-/* =========================================
-   CONVERSOR BINÁRIO
-========================================= */
-
-.conversor-binario {
-    max-width: 650px;
-    margin: 60px auto;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-.conversor-binario h2 {
-    margin-bottom: 10px;
+.tecnologia-modbus details h5 {
     color: #1e40af;
+    font-size: 1rem;
+    margin: 18px 0 8px;
 }
 
-.conversor-binario > p {
-    margin-bottom: 25px;
-    color: #64748b;
+.tecnologia-modbus details h4 {
+    margin-top: 26px;
 }
 
-.conversor-conteudo {
+.modbus-introducao {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 15px 0 22px;
+}
+
+.modbus-introducao p:last-child {
+    margin-bottom: 0;
+}
+
+.modbus-aviso {
+    background: #fff7ed;
+    border-left: 4px solid #f59e0b;
+    color: #7c2d12;
+    border-radius: 8px;
+    padding: 14px 17px;
+    margin: 15px 0;
+    line-height: 1.65;
+}
+
+.modbus-tabela-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 15px 0 20px;
+    border: 1px solid #dbe3ef;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.modbus-tabela {
+    width: 100%;
+    min-width: 570px;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+.modbus-tabela th,
+.modbus-tabela td {
+    padding: 11px 13px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.5;
+}
+
+.modbus-tabela th {
+    background: #eaf0f8;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+.modbus-tabela tr:last-child td {
+    border-bottom: none;
+}
+
+.modbus-diagrama {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding: 20px 12px;
+    margin: 18px 0 8px;
+    overflow-x: auto;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+}
+
+.modbus-no {
+    flex: 0 0 auto;
+    padding: 10px 13px;
+    background: #1e40af;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.modbus-linha {
+    flex: 0 0 28px;
+    height: 3px;
+    background: #0f172a;
+}
+
+.modbus-legenda {
+    color: #64748b !important;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-bottom: 18px !important;
+}
+
+.modbus-quadro {
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr 1fr;
+    gap: 7px;
+    margin: 16px 0;
+}
+
+.modbus-quadro > div {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 25px;
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-    text-align: left;
-}
-
-.conversor-conteudo label {
-    font-weight: 600;
-    color: #334155;
-}
-
-.conversor-conteudo select,
-.conversor-conteudo input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 16px;
-    background: #f8fafc;
-    color: #1e293b;
-    box-sizing: border-box;
-}
-
-.conversor-conteudo select:focus,
-.conversor-conteudo input:focus {
-    outline: none;
-    border-color: #2563eb;
-}
-
-#btn-converter {
-    padding: 13px;
-    margin-top: 5px;
-    border: none;
-    border-radius: 7px;
-    background: #2563eb;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-#btn-converter:hover {
-    background: #1d4ed8;
-}
-
-.resultado-conversao {
-    margin-top: 10px;
-    padding: 20px;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    min-height: 70px;
+    padding: 10px 7px;
     border-radius: 8px;
-    background: #eff6ff;
+    background: #dbeafe;
+    color: #1e3a8a;
     text-align: center;
-    overflow-wrap: anywhere;
 }
 
-.resultado-conversao span {
+.modbus-quadro > div:nth-child(2) {
+    background: #bfdbfe;
+}
+
+.modbus-quadro > div:nth-child(3) {
+    background: #93c5fd;
+}
+
+.modbus-quadro > div:nth-child(4) {
+    background: #c7d2fe;
+}
+
+.modbus-quadro span {
+    font-size: 0.78rem;
+}
+
+.modbus-exemplo {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 16px 0 20px;
+    overflow-x: auto;
+}
+
+.modbus-exemplo p,
+.modbus-exemplo li {
+    color: #e2e8f0 !important;
+}
+
+.modbus-exemplo code {
     display: block;
-    margin-bottom: 10px;
-    color: #64748b;
-    font-size: 12px;
-    font-weight: bold;
+    width: max-content;
+    max-width: 100%;
+    margin: 10px 0 14px;
+    padding: 10px 12px;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    background: #1e293b;
+    color: #7dd3fc;
+    font-size: 1rem;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
-.resultado-conversao p {
-    margin: 0;
-    color: #1d4ed8;
-    font-size: 24px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-#erro-conversao {
-    margin: 0;
-    color: #dc2626;
-    font-size: 14px;
-    text-align: center;
+.modbus-exemplo ul {
+    margin-bottom: 0 !important;
 }
 
 @media (max-width: 600px) {
-    .conversor-binario {
-        padding: 20px 12px;
-        margin: 35px auto;
+    .modbus-quadro {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .conversor-conteudo {
-        padding: 18px;
-    }
-
-    .resultado-conversao p {
-        font-size: 20px;
+    .modbus-diagrama {
+        justify-content: flex-start;
     }
 }
+
